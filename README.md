@@ -1,4 +1,26 @@
-# GW2E • English website
+# Global Waste 2 Energy
+
+[Open the website](https://palwasha050.github.io/gw2e-website/) · [Explore the 3D assembly](https://palwasha050.github.io/gw2e-website/#model) · [Compare machines](https://palwasha050.github.io/gw2e-website/machines/)
+
+![Harris Multi-Jet product visual](static/media/share.jpg)
+
+The English site presents the Harris Multi-Jet through a nine-view WebGL tour, a captioned film, sector guides and an interactive waste stream explorer. It includes a Flask application for staff and a static public preview for GitHub Pages.
+
+## Publishing a change
+
+Edit `content.py`, `templates/` or `static/`. Keep the Flask application as the source of truth. GitHub Pages serves the generated `docs/` folder from `main`. The review forms demonstrate the user experience without collecting personal details. Indexing is disabled during review.
+
+From the project directory, with the requirements installed, rebuild and inspect the changes before committing.
+
+```sh
+python build_pages.py
+git status --short
+git diff --stat
+```
+
+Stage the edited source files and the rebuilt `docs/` together. Commit each meaningful change with a descriptive message and push to `origin main`. GitHub Pages will deploy the updated review automatically. For a different account or repository name, adjust `SITE` in the builder before rebuilding.
+
+The builder creates a temporary database. It excludes local staff edits, uploaded files and saved enquiries. Make approved content changes in the source files to include them in the public preview.
 
 ## Review on Windows
 
