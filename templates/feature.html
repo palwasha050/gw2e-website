@@ -1,0 +1,25 @@
+<section class="hero" aria-label="Harris Multi-Jet highlights">
+<div class="scenes" aria-hidden="true">
+<video class="shot current" muted playsinline preload="none" poster="/static/media/premiere.webp" src="/static/media/flagship.mp4"></video>
+<img class="shot" loading="lazy" src="/static/media/combustion.webp" alt="">
+<img class="shot" loading="lazy" src="/static/media/city.webp" alt=""></div>
+<div class="wrap herobody">
+<div class="heroText">
+<div class="eyebrow">{{p.label}}</div>
+<h1>{% for row in p.heading.splitlines() %}<span><i>{{row}}</i></span>{% endfor %}</h1>
+<p>{{p.intro}}</p>
+<div class="actions"><a href="#model" class="btn explore" data-view="1">{{icon('cube')}} Explore in 3D {{icon('down')}}</a>{{player()}}</div>
+</div>
+<div class="pins">
+{% for n,num,name in [('feed',3,'Feed drum'),('burn',4,'Rotating auger'),('intake',0,'Exterior view')] %}
+<a class="pin {{n}}" href="#model" data-view="{{num}}" aria-label="Explore {{name}} in 3D"><i></i><span>{{name}} {{icon('up')}}</span></a>
+{% endfor %}</div>
+<div class="chapters">
+<div class="transport"><button data-toggle aria-label="Pause background video">{{icon('pause')}}</button>
+<span id="num">01</span><em>/</em>03</div>
+<div class="reels" aria-label="Select scene">
+{% for pic,title in [('premiere','The machine'),('combustion','The auger'),('city','The energy')] %}
+<button aria-pressed="{{'true' if loop.first else 'false'}}"><img src="/static/media/{{pic}}.webp" width="72" height="44" alt=""><span>{{title}}</span><i></i></button>
+{% endfor %}</div>
+<div class="arrows"><button data-prev aria-label="Previous scene">{{icon('left')}}</button><button data-next aria-label="Next scene">{{icon('right')}}</button></div></div>
+</div></section>

@@ -1,0 +1,111 @@
+{% macro icon(id='up') %}<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#{{id}}"/></svg>{% endmacro %}
+{% macro brand() %}<a class="brand" aria-label="GW2E – Global Waste 2 Energy home" href="/"><img src="/static/logo.svg" width="43" height="42" alt="">GW<span>2</span>E</a>{% endmacro %}
+{% macro link(text,href,kind='btn',side='up') %}<a class="{{kind}}" href="{{href}}">{{text}} {{icon(side)}}</a>{% endmacro %}
+{% macro img(key,alt,cl='photo',loading='lazy') %}<img loading="{{loading}}" decoding="async" class="{{cl}}" width="{{sizes[key][0]}}" height="{{sizes[key][1]}}" src="/static/media/{{key}}.webp" alt="{{alt}}">{% endmacro %}
+{% macro player() %}<button class="watch" data-film><span>{{icon('play')}}</span>Watch film</button>{% endmacro %}
+{% macro cards() %}<div class="cards">{% for k in ['green','red'] %}{% set a=allpages['machines/'+k] %}
+<a class="machine" href="/machines/{{k}}">{{img(a.image,a.alt)}}<div><small>{{a.label}}</small><h3>{{a.heading}} {{icon()}}</h3></div></a>{% endfor %}</div>{% endmacro %}
+{% macro places() %}
+<section class="places wrap pad"><div class="eyebrow">Applications</div><div class="between"><h2>Energy where it’s needed<span>.</span></h2>{{link('Explore waste streams','/waste-streams','plain')}}</div>
+<div class="sectorGrid">{% for k in sectors %}<a href="/sectors/{{k}}">{{img(['city','plant','island','clinic'][loop.index0],'','backdrop')}}<small>0{{loop.index}}</small><div><h3>{{allpages['sectors/'+k].heading}}</h3>{{icon()}}</div></a>{% endfor %}</div>
+</section>{% endmacro %}
+{% macro sectorlinks() %}<div class="rows">{% for key in sectors %}<a href="/sectors/{{key}}"><b>0{{loop.index}}</b>{{allpages['sectors/'+key].heading}}{{icon()}}</a>{% endfor %}</div>{% endmacro %}
+{% macro story() %}<section class="story wrap" id="process"><div class="eyebrow">How it works</div><h2>{{'Inside the process' if path else 'From waste to energy'}}<span>.</span></h2>
+<div class="storygrid"><div class="sticky">{% for a,b,key,alt in steps %}<div class="stage {{'hidden' if not loop.first}}"><video muted loop playsinline preload="none" poster="/static/media/{{key}}.webp" data-clip="{{['infeed','screw','furnace','electric'][loop.index0]}}" aria-label="{{alt}}"></video><button class="clipToggle" aria-label="Pause stage video">{{icon('pause')}}</button><small>{{'Site footage' if loop.index in (1,3) else '3D visualisation'}}</small></div>{% endfor %}</div><div class="narrative">{% for a,b,key,alt in steps %}<article><small>0{{loop.index}} / 04</small><h3>{{a}}</h3><p>{{b}}</p><video class="compactPic" controls playsinline muted loop preload="none" poster="/static/media/{{key}}.webp" src="/static/media/{{['infeed','screw','furnace','electric'][loop.index0]}}.mp4" aria-label="{{alt}}"></video></article>{% endfor %}</div></div></section>{% endmacro %}
+{% macro chips() %}<div class="tags">{% for k in waste %}<a href="/waste-streams/{{k}}">{{allpages['waste-streams/'+k].heading}}{{icon('right')}}</a>{% endfor %}</div>{% endmacro %}
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{'Thank you | GW2E' if done else p.title ~ (' | GW2E' if 'GW2E' not in p.title and path else '')}}</title>
+<meta name="description" content="{{p.description}}"><meta name="theme-color" content="#041412">
+{% if not live or done %}<meta name="robots" content="noindex,nofollow">{% else %}<meta name="robots" content="index,follow,max-image-preview:large">{% endif %}
+<link rel="canonical" href="{{origin}}/{{path}}"><meta property="og:url" content="{{origin}}/{{path}}"><meta property="og:site_name" content="Global Waste 2 Energy">
+<meta property="og:type" content="website"><meta property="og:title" content="{{p.title}}"><meta property="og:description" content="{{p.description}}">
+<meta property="og:image" content="{{origin}}/static/media/{{p.image ~ '.webp' if path else 'share.jpg'}}"><meta property="og:image:alt" content="{{p.alt}}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/logo.svg"><link rel="preload" href="/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+{% if not path %}<link rel="preload" href="/static/media/premiere.webp" as="image" fetchpriority="high">{% endif %}
+<link rel="stylesheet" href="/static/site.css?v=2"><link rel="stylesheet" href="/static/cinema.css?v=2"><script nonce="{{g.nonce}}" type="application/ld+json">{{schema|tojson}}</script><script defer src="/static/site.js?v=2"></script></head>
+<body class="{{'sub' if path else 'home'}}">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol id="expandIcon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 14l7 7 7-7M12 3v18"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M3 12h18"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5 19 12 7 19Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5V19M16 5V19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<div id="reading"></div><header><div class="wrap bar">{{brand()}}
+<nav aria-label="Main" id="menuPanel"><a href="/technology">Technology</a>
+<details><summary>Machines {{icon('chev')}}</summary><div><a href="/#model">Interactive 3D model</a><a href="/machines">Compare machines</a><a href="/machines/red">Red Machine</a><a href="/machines/green">Green Machine</a></div></details>
+<details><summary>Sectors {{icon('chev')}}</summary><div><a href="/sectors">All sectors</a>{% for k in sectors %}<a href="/sectors/{{k}}">{{allpages['sectors/'+k].heading}}</a>{% endfor %}</div></details>
+<a href="/waste-streams">Waste streams</a>
+<details><summary>Resources {{icon('chev')}}</summary><div><a href="/evidence">Evidence & patents</a><a href="/field-notes">News & field studies</a><a href="/machines#brochures">Brochures</a><a href="/quote">Request a quote</a></div></details></nav>
+{{link('Request a demo','/demo')}}<button class="hamb" aria-label="Toggle menu" aria-controls="menuPanel" aria-expanded="false">{{icon('menu')}}</button></div></header>
+<main id="main">
+{% if not path %}
+{% include 'feature.html' %}
+<section class="numbers"><div class="wrap"><div class="eyebrow">Red Machine <br>design targets</div>
+<a href="/machines/red"><strong>1 <em>t/h</em></strong>Waste throughput</a>
+<a href="/machines/red"><strong>0.5 <em>MW</em></strong>With electricity recovery</a>
+<a href="/sectors/remote-sites"><strong>40 <em>ft</em></strong>High-cube transport concept</a></div></section>
+{% include 'machine.html' %}{{story()}}
+<section class="ink"><div class="wrap pad"><div class="eyebrow">The Harris Multi-Jet range</div><div class="between"><h2>Meet the machines<span>.</span></h2>{{link('Compare specifications','/machines','plain')}}</div>{{cards()}}</div></section>
+{{places()}}
+<section class="realSite wrap pad"><div><div class="eyebrow">Workshop & field footage</div><h2>See the real <br>machine<span>.</span></h2><p>From the first steel panels to the finished burner, see the assembly in the workshop and follow the conveyor on site.</p>{{link('Read the field study','/field-notes/red-machine','plain')}}</div>
+<div class="sitePhotos">{{img('building','Steel housing before finishing')}}{{img('machine','The finished Red Machine on site')}}<button data-film>{{icon('play')}} Watch film</button></div></section>
+{% elif path in ['demo','quote'] %}
+<section class="wrap pad two contact"><div><div class="eyebrow">{{p.label}}</div><h1>{{'Thank you.' if done else p.heading}}</h1>
+{% if done %}<p>Your {{session.received}} request has been recorded. Thank you for sharing your project with GW2E.</p>{{link('Return home','/')}}{% else %}
+<p>{{p.intro}}</p><p><a href="mailto:andrew@globalwaste2energy.com">andrew@globalwaste2energy.com</a><br><a href="tel:+447983633990">+44 7983 633 990</a></p>{{link('Request a quote' if path=='demo' else 'Request a demo','/quote' if path=='demo' else '/demo','plain')}}{% endif %}</div>
+{% if done %}{{img('machine','The assembled Red Machine')}}{% else %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input name="address" hidden tabindex="-1" autocomplete="off">
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+{% for k,n,type in [('name','Full name','name'),('email','Work email','email'),('company','Organisation','organization'),('country','Country','country-name')] %}
+<label>{{n}}{{' *' if loop.index<3 else ''}}<input type="{{'email' if k=='email' else 'text'}}" name="{{k}}" autocomplete="{{type}}" maxlength="180" value="{{request.form.get(k,'')}}" {{'required' if loop.index<3}}></label>{% endfor %}
+<label class="long">{{'Waste type, volume and site needs *' if path=='quote' else 'What would you like to see?'}}<textarea name="project" maxlength="2000" rows="4" {{'required' if path=='quote'}}>{{request.form.get('project',request.args.get('project','')[:500])}}</textarea></label>
+<div class="long"><p>We use your details to respond to this request. <a href="/privacy">Privacy information</a></p><button class="btn">Send {{path}} request {{icon()}}</button></div></form>{% endif %}</section>
+{% else %}
+{% set cat=path.split('/')[0] %}
+{% set scenic = path in ['technology','machines','evidence','field-notes','sectors','waste-streams'] or cat=='sectors' %}
+{% if scenic %}<div class="feature-banner">{{img(p.image,p.alt,'backdrop','eager')}}{% endif %}
+<section class="wrap top {{'split' if '/' in path and not scenic}}">
+<div><div class="crumb"><a href="/">Home</a> / {% if '/' in path %}<a href="/{{cat}}">{{allpages[cat].heading}}</a> / {% endif %}{{p.label}}</div>
+<h1>{{p.heading}}</h1><p>{{p.intro}}</p>
+{% if path=='technology' %}<div class="actions">{{link('Explore in 3D','#model','btn','cube')}}{{player()}}</div>{% elif '/' in path %}<div class="actions">{{link('Discuss your project','/quote?project='+p.heading|urlencode)}}{% if cat=='machines' %}{{link('Brochure (PDF)','/documents/'+path.split('/')[1]+'.pdf','plain','down')}}{% endif %}</div>{% endif %}</div>
+{% if '/' in path and not scenic %}{{img(p.image,p.alt,'photo' if p.image not in ['inside','container-side','full-section'] else 'diagram','eager')}}{% endif %}
+</section>{% if scenic %}</div>{% endif %}
+{% if path=='technology' %}{% include 'machine.html' %}{{story()}}<section class="ink"><div class="wrap pad two"><h2>See the design<span>.</span></h2><div><p>The combustion apparatus is described in the published Harris Multi Jet Burner patent. Compare the drawings with the equipment in the workshop.</p>{{link('Read the evidence','/evidence')}}</div></div></section>
+{% elif path=='machines' or cat=='machines' %}<section class="wrap compare">
+{% if path=='machines' %}{{cards()}}{% else %}<div class="two pad"><h2>Design & operation</h2><div>{% for a,b in p.sections %}<h3>{{a}}</h3><p>{{b}}</p>{% endfor %}</div></div>
+{% if path=='machines/red' %}<div class="modelJump">{{link('Explore the 3D assembly','/#model','btn','cube')}}</div>{{img('gauges','Temperature readings from site footage','diagram')}}{% else %}<video class="diagram" controls muted playsinline preload="none" poster="/static/media/green.webp" src="/static/media/green-site.mp4" aria-label="Silent outdoor walkthrough of the Green Machine"></video>{% endif %}
+{% endif %}
+<h2>Specifications</h2><table><thead><tr><th>System</th><th><a href="/machines/green">Green Machine</a></th><th><a href="/machines/red">Red Machine</a></th></tr></thead>
+<tbody>{% for row in specs %}<tr>{% for v in row %}{% if loop.first %}<th scope="row">{{v}}</th>{% else %}<td>{{v}}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>
+<p class="note">These figures are project-specific. Electrical generation requires separate recovery equipment. Actual throughput and output depend on the material and plant configuration.</p>
+<div class="two pad"><div>{{img('inside','Illustrated cutaway of the Red Machine','diagram')}}</div><div><h3>One rotating auger</h3><p>A perforated shaft distributes air as the screw turns and mixes the feed. Heat can be used directly, converted into electricity or shared between the two in a combined heat and power (CHP) system.</p>{{link('Explore the technology','/technology','plain')}}</div></div>
+<div id="brochures" class="rows">{% for k in ['green','red'] %}<a href="/documents/{{k}}.pdf">{{k|title}} Machine brochure <small>PDF</small>{{icon('down')}}</a>{% endfor %}</div></section>
+{% elif path=='sectors' %}{{places()}}
+{% elif path=='waste-streams' %}<section class="wrap explorer bottom"><label>Find a material<input type="search" placeholder="Search waste streams" id="filter"></label>
+<div class="list">{% for k,(name,text,info) in waste.items() %}{% set a=allpages['waste-streams/'+k] %}<a href="/waste-streams/{{k}}"><h3>{{a.heading}}{{icon()}}</h3><p>{{a.intro}}</p></a>{% endfor %}</div><p id="none" hidden>No matches. <a href="/quote">Ask us about another material.</a></p></section>
+{% elif path=='evidence' %}<section class="ink"><div class="wrap pad two"><div><div class="eyebrow">Patent references</div><h2>Combustion apparatus</h2><p>The drawings describe the hollow auger, air passages and material path. The map locates selected patent records, without indicating installations or current legal status.</p>
+<div class="patents">{% for title,slug in [('Europe · EP 3 857 125 B1','EP3857125B1'),('United States · US 11,242,989 B2','US11242989B2')] %}{{link(title,'https://patents.google.com/patent/'+slug+'/en','plain')}}{% endfor %}</div></div>
+<div class="map"><img src="/static/media/land.svg" alt="World map showing the United States and Europe"><a class="us" href="https://patents.google.com/patent/US11242989B2/en">US</a><a class="eu" href="https://patents.google.com/patent/EP3857125B1/en">EP</a></div></div></section>
+<section class="wrap pad two"><h2>Technical review</h2><div><h3>Engineering appraisals</h3><p>Andrew Holgate’s June 2025 appraisal and Dr Abhishek Asthana’s technical opinion discuss the design. Ask for the supporting documents relevant to your project.</p><h3>Site measurements</h3><p>Gauge footage records temperatures during operation. A project assessment also needs feed data, emissions test conditions and an energy balance.</p>{{link('Request supporting documents','/demo?project=Please%20share%20the%20technical%20evidence','plain')}}</div></section>
+{% elif path=='field-notes' %}<section class="wrap bottom">{% for n in news %}<article class="news"><small>{{n.created}}</small><h2>{{n.heading}}</h2><p>{{n.body}}</p></article>{% endfor %}
+<a class="two field" href="/field-notes/red-machine">{{img('building',p.alt)}}<div><small>Field study</small><h2>{{allpages['field-notes/red-machine'].heading}}{{icon()}}</h2><p>{{allpages['field-notes/red-machine'].intro}}</p></div></a></section>
+{% else %}<section class="wrap bottom">{% for s in p.sections %}<div class="two band"><h3>{{s[0]}}</h3><div><p>{{s[1]}}</p>{% if s|length>2 %}{{img(s[2],s[3],'diagram')}}{% endif %}</div></div>{% endfor %}
+{% if cat=='sectors' %}{{link('Compare machines','/machines')}}{% elif cat=='waste-streams' %}{{chips()}}{% elif cat=='field-notes' %}{{player()}}{% endif %}</section>{% endif %}
+{% endif %}
+{% if path not in ['demo','quote','privacy'] %}<section class="cta"><div class="contours" aria-hidden="true"></div><div class="wrap between"><h2>Discuss your project.</h2><div class="actions">{{link('Request a demo','/demo')}}{{link('Get a quote','/quote','plain')}}</div></div></section>{% endif %}</main>
+<footer><div class="wrap"><div class="footgrid"><div>{{brand()}}<p>Global Waste 2 Energy</p></div><div><small>Explore</small><a href="/technology">Technology</a><a href="/machines">Machines</a><a href="/sectors">Sectors</a><a href="/waste-streams">Waste streams</a></div>
+<div><small>Resources</small><a href="/evidence">Evidence & patents</a><a href="/field-notes">News & field studies</a><a href="/machines#brochures">Brochures</a></div>
+<div><small>Get in touch</small><a href="mailto:andrew@globalwaste2energy.com">andrew@globalwaste2energy.com</a><a href="tel:+447983633990">+44 7983 633 990</a></div></div>
+<div class="legal">© Global Waste 2 Energy <a href="/privacy">Privacy</a><a href="/static/media/credits.txt">Media credits</a></div></div></footer>
+<dialog aria-label="Harris Multi-Jet film"><button aria-label="Close film">{{icon('close')}}</button><video controls playsinline preload="none" poster="/static/media/share.jpg" src="/static/media/harris-multi-jet.mp4"><track kind="captions" label="English" src="/static/media/en.vtt" srclang="en"></video></dialog>
+</body></html>

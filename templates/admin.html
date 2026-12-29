@@ -1,0 +1,27 @@
+{% macro token(action) %}<input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input type="hidden" name="action" value="{{action}}"><input type="hidden" name="tab" value="{{tab}}">{% endmacro %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GW2E | Website manager</title><link rel="stylesheet" href="/static/site.css"><link rel="stylesheet" href="/static/admin.css"></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/static/logo.svg" alt="">GW<span>2</span>E</a>{% if staff %}<form method="post">{{token('logout')}}<button>Sign out</button></form>{% else %}<a href="/">Back to website</a>{% endif %}</div></header>
+<main class="wrap">
+{% for message in get_flashed_messages() %}<p role="status">{{message}}</p>{% endfor %}
+{% if not staff %}<section><div class="eyebrow">Website manager</div><h1>Staff sign in</h1><form method="post">{{token('login')}}<label>Access key<input type="password" autocomplete="current-password" name="password" required></label><button class="btn">Sign in</button></form></section>
+{% else %}<div class="tabs">{% for k,v in [('leads','Enquiries'),('pages','Pages'),('news','News'),('documents','Documents')] %}<a class="{{'active' if tab==k}}" href="/admin?tab={{k}}">{{v}}</a>{% endfor %}</div>
+{% if tab=='leads' %}<h1>Enquiries</h1><p>Demo requests · {{'CRM configured' if crm('demo') else 'Local inbox'}} &nbsp; / &nbsp; Quotes · {{'CRM configured' if crm('quote') else 'Local inbox'}}</p>
+{% for lead in leads %}<article><small>{{lead.kind}} · {{lead.created}} UTC · {{lead.delivery}}</small><h3>{{lead.name}}{% if lead.company %} · {{lead.company}}{% endif %}</h3>
+<a href="mailto:{{lead.email}}">{{lead.email}}</a> {{lead.country}}<p>{{lead.project}}</p>
+<p>Source · {{lead.source}} {{lead.campaign}}<br>Team · {{lead.team}}</p>
+<form class="inline" method="post">{{token('status')}}<input type="hidden" name="id" value="{{lead.id}}"><select name="status" aria-label="Status">{% for s in ['New','Contacted','Closed'] %}<option {{'selected' if s==lead.status}}>{{s}}</option>{% endfor %}</select><button class="btn">Save status</button>{% if lead.delivery in ('Review','Local') and crm(lead.kind) %}<button class="btn" name="action2" value="retry">Queue for CRM</button>{% endif %}</form></article>
+{% else %}<article>No enquiries yet. <a href="/demo">Open the demo form</a></article>{% endfor %}
+{% elif tab=='pages' %}<h1>Page editor</h1>
+<form class="inline" method="get"><input type="hidden" name="tab" value="pages"><select aria-label="Choose a page" name="page">{% for k in pages %}<option value="{{k}}" {{'selected' if path==k}}>{{k or 'Home'}}</option>{% endfor %}</select><button class="btn">Open</button></form>
+{% if path in pages %}{% set a=pages[path] %}<article><a href="/{{path}}" target="_blank">View page ↗</a><form method="post">{{token('edit')}}<input type="hidden" name="page" value="{{path}}">
+{% for key,n in [('heading','Heading'),('label','Section label'),('intro','Introduction'),('title','Search title'),('description','Search description'),('alt','Image description')] %}
+<label>{{n}}<textarea name="{{key}}" rows="{{3 if key in ['description','intro'] else 2}}" required>{{a[key]}}</textarea></label>{% endfor %}
+{% for s in a.sections %}<label>Section {{loop.index}}<input name="topic{{loop.index0}}" value="{{s[0]}}" required></label><label>Body<textarea name="text{{loop.index0}}" rows="4" required>{{s[1]}}</textarea></label>{% endfor %}
+<button class="btn">Save changes</button></form>
+<details><summary>Restore original copy</summary><form method="post">{{token('reset')}}<input name="page" type="hidden" value="{{path}}"><button>Discard all edits to this page</button></form></details></article>{% endif %}
+{% elif tab=='news' %}<h1>News</h1><p>Updates appear on the <a href="/field-notes">news and field studies page</a>.</p>
+{% for n in [none]+news|list %}<article><form method="post">{{token('news')}}<input type="hidden" name="id" value="{{n.id if n else ''}}"><label>Headline<input name="heading" required value="{{n.heading if n else ''}}"></label><label>Article<textarea name="body" rows="6" required>{{n.body if n else ''}}</textarea></label><button class="btn">{{'Save changes' if n else 'Publish update'}}</button></form>
+{% if n %}<details><summary>Remove article</summary><form method="post">{{token('remove')}}<input type="hidden" name="id" value="{{n.id}}"><button>Confirm removal</button></form></details>{% endif %}</article>{% endfor %}
+{% elif tab=='documents' %}<h1>Documents</h1><p>Choose an approved PDF under 12 MB to replace the current brochure.</p>
+{% for k in ['red','green'] %}<article><h3>{{k|title}} Machine</h3><a href="/documents/{{k}}.pdf">Download current brochure</a><form method="post" enctype="multipart/form-data">{{token('document')}}<input type="hidden" name="slug" value="{{k}}"><label>New brochure<input type="file" name="pdf" accept="application/pdf" required></label><button class="btn">Replace brochure</button></form></article>{% endfor %}{% endif %}{% endif %}
+</main></body></html>

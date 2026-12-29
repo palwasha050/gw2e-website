@@ -1,0 +1,41 @@
+Global Waste 2 Energy  /  Media credits
+
+The homepage opens with an AI-assisted product visual based on GW2E’s Red Machine photograph. The hero auger, skyline, heat plant, clinic and remote landscape are AI-assisted illustrations. They do not depict client installations. The conveyor and chamber recordings in How it works are site footage. The Green Machine images are frames from site video. The waste guide shows illustrative samples.
+
+The 3D viewer is a visual reconstruction from the project references. Dimensions, motion, waste behaviour, transport and heat recovery are illustrative.
+
+The map uses Natural Earth public domain land outlines. Patent records are linked on the evidence page.
+
+Harris Multi-Jet   /   What could your waste power?
+
+Original machine photographs and site footage supplied by the project team. Independent 3D visualisation based on the red machine and EP 3 857 125 B1, Figure 2.
+https://patents.google.com/patent/EP3857125B1/en
+
+The freight illustration shows the estimated burner module without its conveyor. Container fit, packing, mass and route need verification. The wider project proposal envisages four containers. Example container reference
+https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/40-standard-high-cube.html
+
+The transport map shows conceptual destinations and uses Natural Earth 1:110m land data in the public domain.
+https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+
+The map does not indicate customers or installations. The container and labelled material examples use AI illustrations. Sound generated the narration and original music. The final mix uses these two tracks only.
+
+The electricity comparison uses a common 2023 reference year. Values represent people with access as a percentage of population. World Bank, World Development Indicators, EG.ELC.ACCS.ZS, CC BY 4.0. Chart and country selection prepared for this presentation. The three country values are rounded to one decimal place.
+https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=MW-BI-TD-SS-NE-CD-BF-MZ
+https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&date=2023&per_page=400
+https://creativecommons.org/licenses/by/4.0/
+
+The film displays scaled versions with credit lines. Keep credits and licence links with any publication. No photographer endorsement is implied.
+
+Kenya.jpg    A dumpsite, Dandora, Kenya, 2023. Jenniferteresa1999. CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:A_dumpsite.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Delhi.jpg    Delhi Garbage, India, 2024. Immanuelle. CC BY 4.0.
+https://commons.wikimedia.org/wiki/File:Delhi_Garbage.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+Brazil.jpg    Lixao Caminhao 20080220, Cidade Estrutural, Federal District, Brazil, February 2008. Marcello Casal Jr. / Agência Brasil. CC BY 2.5 BR.
+https://commons.wikimedia.org/wiki/File:Lixao_Caminhao_20080220_-_Marcello_Casal_Jr._-_Agencia_Brasil.jpg
+https://creativecommons.org/licenses/by/2.5/br/
+
+The workshop photographs show the unpainted machine during fabrication. The separate heat-recovery vessel, turbine, generator and city lighting are original 3D illustrations. They show a possible configuration. No installed generator, electrical test or measured output is shown.

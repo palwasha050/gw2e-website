@@ -1,0 +1,26 @@
+<section class="lab" id="model" aria-label="Interactive model">
+<div class="wrap">
+<div class="labTitle"><div><div class="eyebrow">Interactive 3D model</div><h2>Inside the Multi-Jet<span>.</span></h2></div>
+<p>Rotate the machine, open the casing and follow the material from the conveyor to the combustion chamber.</p></div>
+<div class="viewer" id="viewer">
+<div class="viewport">
+<div class="floor"></div>
+<div class="corner"><span id="note">3D process study</span><strong id="activeview">Cutaway</strong></div>
+<div class="tools">
+<button id="expand" title="Full screen" aria-label="Full screen">{{icon('expandIcon')}}</button>
+<button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+<button id="reset" title="Reset view" aria-label="Reset view">{{icon('resetIcon')}}</button>
+</div>
+<canvas id="cv" tabindex="0" aria-label="Interactive model. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+<video id="backup" playsinline muted controls loop preload="none" poster="/static/media/full-section.webp" src="/static/media/screw.mp4" hidden></video>
+<div id="status">Preparing the assembly…</div>
+<div class="vBottom"><button id="run" aria-label="Pause motion">{{icon('pause')}}</button><button id="tour" aria-pressed="false">{{icon('play')}} Guided tour</button>
+<label id="ex">Cutaway <input type="range" min="0" max="100" step="1" value="100" id="spread"></label></div>
+</div>
+<div class="modes" aria-label="Assembly views">
+{% for n in ['Exterior','Cutaway','Conveyor','Inlet','Auger','Outlets','Energy recovery','Turbine','Transport'] %}<button aria-pressed="{{'true' if loop.index0==1 else 'false'}}">{{n}}</button>{% endfor %}
+</div>
+<div class="readout"><span id="viewno">02 / 09</span><p id="desc" aria-live="polite">The feed drum, perforated auger and ash outlet share one continuous path.</p><div><button id="backview" aria-label="Previous view">{{icon('left')}}</button><button id="nextview" aria-label="Next view">{{icon('right')}}</button></div></div></div>
+<div class="caption"><span>Illustrative assembly · Estimated dimensions</span>{{link('View specifications','/machines','plain')}}</div></div>
+</section>
+<script defer src="/static/assembly.js"></script>
