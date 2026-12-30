@@ -1,0 +1,16 @@
+<section class="testRun" id="readings" aria-labelledby="heatTitle">
+  <div class="wrap pad">
+    <div class="eyebrow">Red Machine &nbsp; / &nbsp; Site footage</div>
+    <div class="heatIntro">
+      <h2 id="heatTitle">Inside the warm-up<span>.</span></h2>
+      <p>GW2E reports reaching <strong>1,000°C within 20 minutes.</strong> These four gauge images show separate readings from the site. The team supplied the timing.</p>
+    </div>
+    <div class="meters">
+{% for reading in ['729.4','856.1','948.9','1,008'] %}
+      <figure><div class="dial" role="img" aria-label="Site gauge showing {{reading}} degrees Celsius"></div><figcaption>{{reading}}<span>°C</span></figcaption></figure>
+{% endfor %}
+    </div>
+    <div class="heatLinks">{{link('View the original gauge panel','/static/media/gauges.webp','plain')}}
+    {% if path!='evidence' %}{{link('Explore the patents','/evidence#patents','plain')}}{% else %}{{link('Read the field study','/field-notes/red-machine','plain')}}{% endif %}</div>
+  </div>
+</section>

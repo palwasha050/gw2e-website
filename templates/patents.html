@@ -1,0 +1,46 @@
+{% set records=[
+('United Kingdom','GB 2 577 565 B','GB2577565B','National grant · GB 1815907.9'),
+('European Patent Office','EP 3 857 125 B1','EP3857125B1','Regional grant · EP 19790701.7'),
+('United States','US 11,242,989 B2','US11242989B2','National grant · 17/280,484'),
+('China','CN 113167471 B','CN113167471B','Grant dated 1 October 2024 · ZL 201980071379.6'),
+('Saudi Arabia','SA 11399','SA521421598B1','Grant dated 14 November 2022 · Filing 521421598'),
+('South Africa','ZA 2021/01964 B','ZA202101964B','National grant · 2021/01964'),
+('ARIPO','AP 6916','','The grant certificate names Kenya, Tanzania and Uganda. Filing AP/P/2021/013071.'),
+('OAPI','Filing 1202100142','','The 2025 report lists a grant through the African Intellectual Property Organization. The number above identifies the application.')
+] %}
+<section class="ink" id="patents">
+  <div class="wrap pad two">
+    <div><div class="eyebrow">Harris Multi-Jet Burner Ltd</div>
+      <h2>One invention.<br>International patents<span>.</span></h2>
+      <p>The team built 14 prototypes, including the Green Machine, to test how the technology works and support patent applications. The patent family covers a combustion apparatus with a rotating auger that feeds air through its hollow shaft.</p>
+      {{link('View the Green Machine prototype','/machines/green','plain')}}
+    </div>
+    <div class="map patentMap"><img src="/static/media/land.svg" alt="Selected regions of the Harris Multi-Jet patent family">
+{% for id,code in [(3,'US'),(2,'EP'),(4,'CN'),(5,'SA'),(6,'ZA'),(7,'AP'),(8,'OA')] %}
+      <a href="#grant-{{id}}" aria-label="Jump to {{records[id-1][0]}}">{{code}}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="wrap pad recordBook">
+  <div class="eyebrow">Combustion apparatus</div>
+  <h2>Patent records<span>.</span></h2>
+  <p>These records describe the same invention across different jurisdictions. They draw on the Multi-Jet Patent Report of 26 February 2025, grant certificates and published patent documents. The national registers provide current legal status.</p>
+  <div class="actions">{{player()}}{{link("Open the film (MP4)","/static/media/harris-multi-jet.mp4?v=2","plain")}}</div>
+  <div class="grantGrid">
+{% for region,number,slug,detail in records %}
+    <article id="grant-{{loop.index}}"><h3>{{region}}</h3>
+      {% if slug %}{{link(number,'https://patents.google.com/patent/'+slug+'/en','plain')}}{% else %}<strong>{{number}}</strong>{% endif %}
+      <p>{{detail}}</p>
+    </article>
+{% endfor %}
+  </div>
+  <div class="familyNotes">
+    <h3>European entries</h3>
+    <p>The report lists the Unitary Patent and the following national entries for EP 3 857 125 B1. The United Kingdom also has its own national grant.</p>
+    <ul>{% for name in ['Albania','Croatia','Cyprus','Czechia','Greece','Hungary','Iceland','Ireland','Liechtenstein','Monaco','North Macedonia','Norway','Poland','Romania','San Marino','Serbia','Slovakia','Spain','Switzerland','Türkiye','United Kingdom'] %}<li>{{name}}</li>{% endfor %}</ul>
+    <h3>International publication</h3>
+    <p>The international application PCT/GB2019/052564 was published as <a href="https://patents.google.com/patent/WO2020065264A1/en">WO 2020/065264 A1</a>. It connects the national and regional records in this family.</p>
+    <h3>United Arab Emirates application</h3>
+    <p>The February 2025 report lists application P6000460/21 as pending. We have kept it separate from the grants.</p>
+  </div>
+</section>

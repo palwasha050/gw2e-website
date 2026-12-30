@@ -15,24 +15,24 @@ steps=[
 page('technology','From waste to energy','Harris Multi-Jet Burner | How waste becomes energy',
      'Follow prepared waste from the end inlet through the patented rotating auger and into a system designed to recover heat and generate power.','inside','Harris Multi-Jet cutaway illustration',steps,label='Technology')
 page('machines','Compare the machines','Green vs Red Machine | Waste-to-energy systems',
-     'Compare the standard Green Machine with the high-temperature Red Machine. The choice starts with the waste you have and the energy you need.','side','Side of the finished Red Machine',label='Product range')
+     'See how the Green Machine prototype helped test the burner technology and compare its design with the high-temperature Red Machine.','side','Side of the finished Red Machine',label='Product range')
 specs=[
-('Application','Standard energy recovery','High-temperature treatment'),
+('Application','Energy recovery prototype','High-temperature treatment'),
 ('Feed profile','Assessed residuals and biomass','Specialist streams subject to approval'),
 ('Operating design','Containerised, continuous duty','High-temperature combustion'),
 ('Temperature','Specified for the project','Above 1,000°C observed on a site gauge'),
 ('Throughput','Sized after feed assessment','Up to 1 tonne/hour design target'),
 ('Electrical output','Sized to the recovery package','0.5 MW integrated system target'),
 ('Recovery options','Direct heat, ORC or steam turbine','Direct heat, ORC or steam turbine')]
-page('machines/green','Green Machine','Green Machine | Containerised waste-to-energy unit',
-     'A containerised unit designed for continuous operation where a steady stream of residual waste meets a regular demand for heat or power.','green','Green Machine and its access platform at an outdoor site',[
-('Start with a steady supply','A timber business might have dry offcuts throughout the year. A council may have a changing mix of residual material. A representative sample and a weekly volume profile help us compare these very different duties.'),
+page('machines/green','Green Machine','Green Machine | One of 14 Harris Multi-Jet prototypes',
+     'The Green Machine is one of 14 prototypes our team built to test the Harris Multi-Jet technology and support our patent applications.','green','Green Machine and its access platform at an outdoor site',[
+('What the prototypes tested','The team used the prototypes to test how the rotating auger moves and mixes prepared waste while delivering air through its hollow shaft. The site film shows the Green Machine outdoors.'),
 ('Match the output to the site','A nearby hot-water demand can make direct heat recovery a practical first option. For electricity, we assess the available heat against the needs of a steam turbine or organic Rankine cycle generator.'),
-('Plan the installation','Allow for the feed system, emissions controls, residue handling, plant access and the energy connection. The containerised burner is one part of that installation.')],label='Standard system')
+('Plan the installation','Allow for the feed system, emissions controls, residue handling, plant access and the energy connection. The containerised burner is one part of that installation.')],label='One of 14 prototypes')
 page('machines/red','Red Machine','Red Machine | High-temperature waste-to-energy unit',
      'The high-temperature Harris Multi-Jet configuration for projects that need a detailed review of specialist waste, combustion conditions and energy recovery.','machine','Finished Red Machine in the workshop',[
 ('Inside the burner','The conveyor feeds the drum at the end of the casing. The rotating auger then carries material through the hot chamber and distributes combustion air through its shaft.'),
-('Temperature in context','Site footage shows a gauge reading of 1,008°C. This reading describes a moment in the run. Establishing warm-up time, sustained temperature and treatment performance requires a continuous test record.'),
+('Temperature in context','GW2E reports that the machine reached 1,000°C within 20 minutes. The highest reading shown is 1,008°C. The images capture individual moments, so the elapsed time comes from the project team.'),
 ('From heat to electricity','GW2E’s design target pairs one tonne of suitable waste per hour with 0.5 MW of electrical output using a separate recovery package. Waste composition, moisture, conversion efficiency and power consumed on site all affect the result.')],label='High-temperature system')
 sectors={
 'municipalities':('Municipalities','Municipal waste and local energy recovery','For councils and waste operators, the first question is how much material remains after reuse and recycling, and where the heat could go.','feed','Shredded residual waste on a conveyor',[
@@ -68,14 +68,14 @@ page('waste-streams','Waste streams','Waste stream guide | Plastics, biomass, RD
 for key,(name,details,ask) in waste.items():
  page('waste-streams/'+key,name,name+' | Waste-to-energy assessment',details,'fine-shreds' if key in ['plastics','rubber','medical','hazardous'] else 'feed','Prepared material examples',[('What to include in your enquiry',ask),('How we assess a project','We compare the material profile and available tonnage with the site’s heat or electricity needs. Our team then identifies the information needed to review equipment and emissions controls.')],description=details.split('.')[0]+'. Explore what GW2E needs for a site-specific review.',label='Material guide')
 page('evidence','Evidence & patents','Harris Multi-Jet patents and technical evidence',
-     'Explore the published combustion apparatus drawings, review the project record and see which questions need site-specific testing.','flow','Auger and perforated shaft in a technical illustration',label='Technical library')
+     'Explore the Harris Multi-Jet patent family, from the UK filing to regional and national grants, and see temperature readings from the Red Machine.','flow','Auger and perforated shaft in a technical illustration',label='Technical library')
 page('field-notes','From the workshop','GW2E news and field studies | Harris Multi-Jet',
      'See the Harris Multi-Jet in fabrication and on site, with photographs and observations from the project team.','building','Steel housing before finishing',label='News & field studies')
 page('field-notes/red-machine','Building the Red Machine','Red Machine case study | Fabrication and site footage',
      'The workshop photographs show how the stainless housing, support frame and drum come together before the final red panels are fitted.','building','Workshop photograph before painting',[
      ('From workshop to site','The finished machine retains the stepped shape of the bare housing. A separate inclined conveyor delivers prepared material to the inlet at the front.','machine','Finished machine with red panels'),
      ('Following the feed','In the site recording, shredded material travels up a belt between metal guides. Individual waste classifications cannot be established from the footage.','feed','Mixed shreds on the belt'),
-     ('Reading the gauges','Four recorded moments show 729.4°C, 856.1°C, 948.9°C and 1,008°C. The clips show separate readings and do not establish the duration of warm-up.','gauges','Four site readings displayed in sequence')],label='Field study')
+     ('Reading the gauges','Four recorded moments show 729.4°C, 856.1°C, 948.9°C and 1,008°C. GW2E reports reaching 1,000°C within 20 minutes. The footage captures individual readings rather than the full interval.','gauges','Four site readings displayed in sequence')],label='Field study')
 page('demo','Request a demo','Request a Harris Multi-Jet demonstration | GW2E','Tell us what you would like to see. Our team will contact you to arrange a demonstration.','machine','Red Machine',label='Contact GW2E')
 page('quote','Request a quote','Request a waste-to-energy project quote | GW2E','Share a few details about your material and site so we can scope the right configuration.','machine','Red Machine',label='Contact GW2E')
 page('privacy','Privacy','Website privacy and enquiry data | GW2E','How Global Waste 2 Energy handles information you provide through this website.','side','Side panel',[

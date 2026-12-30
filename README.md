@@ -35,7 +35,7 @@ Use /admin for staff access. The first run generates a random key in instance/GW
 2. Open Machines to compare both models. Check the Red Machine targets with the project team. Confirm Green Machine figures before adding numerical ratings. The new one-page PDF brochures are proposed copy for review.
 3. Try a sector page and search Waste streams. Pick a material and follow Discuss your project to a prefilled quote form.
 4. Send a local test with your own test details, then visit the staff inbox. Local forms record the request and do not send email. The Pages tab edits headings, body sections, descriptions and page titles. Use News to manage updates and Documents to replace the two brochures. The shared comparison table and layout are in content.py and templates/page.html.
-5. The evidence page links two public patent records. The field study uses project photographs. Non-public correspondence, financing documents, client data, the full patent map and later-phase features are excluded.
+5. The evidence page groups grant publications, regional filings and the UAE application separately. The field study uses project photographs. Non-public correspondence, financing documents, client data, later-phase features are excluded.
 
 ## Production handover
 

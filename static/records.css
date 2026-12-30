@@ -1,0 +1,49 @@
+.testRun{background:#092c26;color:white}
+.testRun .eyebrow,.testRun h2 span,.heatIntro strong,.heatLinks a{color:var(--accent)}
+.heatIntro,.heatLinks{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.heatIntro h2{max-width:11em;margin:0}
+.heatIntro p{max-width:470px;color:#d9eae4;margin:0}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,24px);margin:44px 0 30px}
+.meters figure{border-radius:16px;overflow:hidden;background:#134439}
+.dial{aspect-ratio:371/430;background:url(media/gauges.webp) 3.25% 28%/431.27% auto no-repeat}
+.meters figure:nth-child(2) .dial{background-position:34.37% 28%}
+.meters figure:nth-child(3) .dial{background-position:65.52% 28%}
+.meters figure:last-child .dial{background-position:96.66% 28%}
+.meters figcaption{font:750 clamp(24px,3.8vw,60px)/1.15 var(--head);letter-spacing:-.04em;padding:7% 0;text-align:center}
+.meters figcaption span{font-size:.64em;vertical-align:top;display:inline-block;margin:.15em 0 0 .08em}
+.meters figure:last-child{background:var(--accent);color:var(--ink)}
+.compare .testRun{border-radius:18px;margin:32px 0 66px}
+.compare .testRun .wrap{padding-block:5%;width:90%}
+.patentMap{align-self:center}
+.patentMap img{display:block;width:100%;height:auto}
+.patentMap a{padding:0;width:clamp(29px,3vw,44px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(11px,1vw,14px)}
+.patentMap a:nth-of-type(1){left:22%;top:33%}
+.patentMap a:nth-of-type(2){left:52%;top:24%}
+.patentMap a:nth-of-type(3){left:79%;top:34%}
+.patentMap a:nth-of-type(4){left:64%;top:41%}
+.patentMap a:nth-of-type(5){left:56%;top:79%}
+.patentMap a:nth-of-type(6){left:61%;top:60%}
+.patentMap a:nth-of-type(7){left:49%;top:52%}
+.recordBook>p,.familyNotes p{max-width:840px}
+.grantGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;margin:55px 0}
+.grantGrid article{padding:28px 0;border-top:1px solid #aebfb7;transition:background .3s;scroll-margin-top:100px}
+.grantGrid article:target{background:#e2f5cd;box-shadow:0 0 0 12px #e2f5cd}
+.grantGrid h3,.familyNotes h3{margin:0 0 14px;font-size:clamp(24px,2.4vw,36px)}
+.grantGrid article p{margin:10px 0 0;font-size:16px;overflow-wrap:anywhere}
+.grantGrid a.plain,.grantGrid strong{margin:0;color:#15664f;font-size:18px;font-weight:650}
+.familyNotes{border-top:1px solid #aebfb7}
+.familyNotes h3{margin-top:42px}
+.familyNotes ul{list-style:none;padding:0;columns:3;line-height:2;font-weight:550}
+.familyNotes a{text-decoration:underline}
+#readings,#patents{scroll-margin-top:80px}
+@media(max-width:850px){
+ .heatIntro,.heatLinks{flex-direction:column;align-items:flex-start;gap:16px}
+ .heatIntro p{max-width:none}
+ .heatLinks .plain{margin:0}
+ .meters{grid-template-columns:1fr 1fr;margin:26px 0}
+ .meters figcaption{font-size:clamp(22px,6.6vw,42px)}
+ .grantGrid{grid-template-columns:1fr;margin:32px 0}
+ .familyNotes ul{columns:2;font-size:14px}
+ .compare .testRun .wrap{padding-block:32px}
+}
+@media(max-width:380px){.familyNotes ul{columns:1}}
