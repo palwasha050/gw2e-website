@@ -114,7 +114,7 @@ def schema(path,p):
     if path in ('','technology'):
         item['video']={'@type':'VideoObject','name':'How the Harris Multi-Jet works','description':content()['technology']['intro'],
             'thumbnailUrl':origin+'/static/media/share.jpg','contentUrl':origin+'/static/media/harris-multi-jet.mp4',
-            'uploadDate':os.getenv('GW_VIDEO_DATE','2026-12-28'),'duration':'PT1M42S'}
+            'uploadDate':os.getenv('GW_VIDEO_DATE','2026-12-28'),'duration':'PT2M20S'}
     return {'@context':'https://schema.org','@graph':items}
 @app.get('/favicon.ico')
 def favicon():return redirect('/static/logo.svg')
